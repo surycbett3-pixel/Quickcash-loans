@@ -3,213 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quick Cash Loans - Instant Loans South Africa</title>
+<title>QuickCash Loans - Fast Loans SA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#eef2f7;padding-bottom:30px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#fff;position:sticky;top:0;z-index:100}
-.logo{font-size:28px;font-weight:900;color:#2563eb}.logo span{color:#f43f5e}
-.hero{background:#2563eb;color:#fff;padding:24px 22px;border-radius:28px;margin:15px}
-.hero h1{font-size:30px;line-height:1.15;font-weight:900}
-.hero p{margin-top:10px;font-size:16px;opacity:.95}
-.steps{display:flex;justify-content:space-between;padding:0 20px;margin-top:18px}
-.steps div{font-size:12px;font-weight:bold;color:#94a3b8;text-align:center}
-.steps .active{color:#0f172a}
-.bar{height:6px;background:#e2e8f0;border-radius:10px;margin:8px 20px;overflow:hidden;display:flex}
-.bar div{height:100%;flex:1;background:#2563eb}.bar div.off{background:#e2e8f0}
-.card{background:#fff;margin:18px;padding:22px;border-radius:28px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
-.card h2{color:#1e40af;font-size:24px;margin-bottom:16px}
-.box{background:#eff6ff;padding:18px;border-radius:18px}
-.row{display:flex;justify-content:space-between;font-weight:bold;font-size:16px;margin-bottom:10px}
-.row span:last-child{color:#1e40af}
-input[type=range]{width:100%;accent-color:#1e40af;margin:10px 0 12px}
-input,select{width:100%;padding:14px;margin:8px 0 12px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#f8fafc}
-label{font-weight:bold;font-size:14px;color:#334155}
-.minmax{display:flex;justify-content:space-between;color:#64748b;font-size:13px}
-.fee{background:#fef9c3;padding:14px 16px;border-radius:14px;display:flex;justify-content:space-between;margin-top:14px}.fee b{color:#16a34a}
-.receive{background:#dcfce7;padding:14px 16px;border-radius:14px;display:flex;justify-content:space-between;margin-top:10px}
-.btn{background:#2563eb;color:#fff;width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;font-weight:900;margin-top:10px;cursor:pointer}
-.btn-green{background:#16a34a;color:#fff;width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;font-weight:900;margin-top:10px;cursor:pointer}
-.btn-gray{background:#f1f5f9;color:#334155;width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.pay-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
-.pay-grid div{background:#fff;border:2px solid #e2e8f0;padding:16px 8px;border-radius:14px;text-align:center;font-weight:900;font-size:14px;cursor:pointer}
-.pay-grid div.selected{border-color:#2563eb;background:#eff6ff;color:#2563eb}
-.bank-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0 12px}
-.bank-grid div{background:#fff;border:2px solid #e2e8f0;padding:12px;border-radius:12px;text-align:center;font-weight:bold;font-size:13px;cursor:pointer}
-.bank-grid div.selected{border-color:#2563eb;background:#eff6ff;color:#2563eb}
-.pay-box{border:2px solid #16a34a;background:#f0fdf4;padding:18px;border-radius:18px;margin-top:10px;text-align:center}
-.wait-box{background:#fef9c3;padding:20px;border-radius:18px;text-align:center}
-.lock-box{background:#f1f5f9;padding:18px;border-radius:16px;text-align:center;border:2px dashed #cbd5e1}
-.hidden{display:none}
-.footer{text-align:center;font-size:12px;color:#64748b;padding:20px;line-height:1.6}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:.3s}
-.overlay.show{opacity:1;pointer-events:auto}
-.popup{background:#fff;width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:28px 22px 22px;text-align:center;transform:translateY(100%) scale(.9);transition:.45s cubic-bezier(.2,1.4,.4,1);position:relative;max-height:90vh;overflow-y:auto}
-.overlay.show .popup{transform:translateY(0) scale(1)}
-.popup .tick{font-size:55px;animation:bounce 1s infinite}
-@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
-.popup h2{color:#16a34a;font-size:26px;margin:10px 0 4px}
-.popup .big-amt{font-size:44px;font-weight:900;color:#0f172a;margin:6px 0}
-.popup .sub{color:#64748b;font-size:14px}
-.close-btn{position:absolute;top:12px;right:16px;background:#f1f5f9;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
-.feed{margin-top:18px;text-align:left;background:#f8fafc;border-radius:16px;padding:14px}
-.feed h4{font-size:14px;margin-bottom:10px;color:#0f172a}
-.feed-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0}
-.feed-item:last-child{border:none}
-.feed-item b{font-size:14px}.feed-item span{font-size:12px;color:#64748b;display:block}
-.feed-item .amt{color:#16a34a;font-weight:900;font-size:15px;white-space:nowrap}
-.toast{position:fixed;left:14px;bottom:14px;right:14px;max-width:420px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;display:flex;gap:12px;align-items:center;z-index:998;transform:translateY(140%);transition:.5s cubic-bezier(.2,1.2,.4,1)}
-.toast.show{transform:translateY(0)}
-.toast .avatar{width:44px;height:44px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.toast b{font-size:14px}.toast p{font-size:12px;color:#64748b}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f4f7;color:#111}
+.header{background:#0a7a42;color:#fff;padding:20px;text-align:center}
+.header h1{margin:0;font-size:28px}
+.header p{margin:5px 0 0;opacity:.9}
+.container{max-width:480px;margin:20px auto;padding:0 15px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:15px}
+label{font-weight:bold;display:block;margin:12px 0 5px;font-size:14px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+.btn-green{background:#0a7a42;color:#fff}
+.btn-dark{background:#111;color:#fff;margin-top:10px}
+.btn-grey{background:#eee;color:#111;margin-top:10px}
+.result{background:#e8f5ee;border-radius:12px;padding:15px;margin-top:15px;text-align:center}
+.result b{font-size:22px;color:#0a7a42}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pay{border:2px solid #eee;border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;font-weight:bold;font-size:16px}
+.pay.active{border-color:#0a7a42;background:#e8f5ee}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:15px;z-index:99}
+.popup-box{background:#fff;border-radius:18px;padding:25px;max-width:400px;width:100%;text-align:center}
+.small{font-size:13px;color:#666}
+.badge{display:inline-block;background:#ffe9a8;color:#111;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.steps{display:flex;gap:6px;margin-bottom:15px}
+.step{flex:1;text-align:center;font-size:12px;font-weight:bold;padding:8px;border-radius:20px;background:#e5e5e5;color:#777}
+.step.active{background:#0a7a42;color:#fff}
+.page{display:none}
+.page.show{display:block}
+.summary{background:#f2f4f7;padding:15px;border-radius:12px;font-size:14px;line-height:1.8}
 </style>
 </head>
 <body>
-
-<div class="top"><div style="font-size:26px;">☰</div><div class="logo">Quick<span>Cash</span></div><div style="width:26px;"></div></div>
-<div class="hero"><h1>Instant Loans To Your Bank Account</h1><p>Fast approvals, flexible repayments. R1,000 - R300,000.</p></div>
-<div class="steps"><div id="s1" class="active">1. Loan</div><div id="s2">2. Details</div><div id="s3">3. Payment</div><div id="s4">4. Approved</div></div>
-<div class="bar"><div id="b1"></div><div id="b2" class="off"></div><div id="b3" class="off"></div><div id="b4" class="off"></div></div>
-
-<!-- 1 LOAN -->
-<div class="card" id="page1">
-<h2>Choose Your Loan</h2>
-<div class="box">
-<div class="row"><span>Loan Amount</span><span id="amtText">R 10,000</span></div>
-<input type="range" id="amount" min="1000" max="300000" step="1000" value="10000" oninput="calc()">
-<div class="minmax"><span>R 1,000</span><span>R 300,000</span></div>
-<div class="row" style="margin-top:16px;"><span>Period</span><span id="perText">6 months</span></div>
-<input type="range" id="period" min="1" max="12" value="6" oninput="calc()">
-<div class="fee"><span>Activation Fee</span><b id="feeText">R 250</b></div>
-<div class="receive"><span>You Receive</span><b id="receiveText">R 10,000</b></div>
-</div>
-<button class="btn" onclick="go(2)">Continue → Details</button>
+<div class="header">
+<h1>💰 QuickCash Loans</h1>
+<p>Fast Loans • South Africa • Approval in Minutes</p>
 </div>
 
-<!-- 2 DETAILS + CHOOSE PAYMENT FIRST -->
-<div class="card hidden" id="page2">
-<h2>Your Details</h2>
-<label>Full Name *</label><input id="fullName" placeholder="e.g. Thabo Mokoena">
-<label>ID Number (13 Digits) *</label><input maxlength="13" placeholder="e.g. 9001015800085">
-<label>Phone / WhatsApp *</label><input placeholder="e.g. 082 123 4567">
-<label>Choose Your Bank To RECEIVE Loan *</label>
-<div class="bank-grid"><div class="selected" onclick="selectBank(this)">Capitec</div><div onclick="selectBank(this)">FNB</div><div onclick="selectBank(this)">Standard Bank</div><div onclick="selectBank(this)">ABSA</div><div onclick="selectBank(this)">Nedbank</div><div onclick="selectBank(this)">TymeBank</div></div>
-<label>Bank Account Number TO RECEIVE LOAN *</label><input placeholder="e.g. 1234567890">
-<label>Occupation *</label><select><option>Select Occupation</option><option>Permanently Employed</option><option>Contract Worker</option><option>Self-Employed</option><option>Business Owner</option><option>Student</option><option>SASSA / Grant</option></select>
-<label>📄 ID Photo (Front) *</label><input type="file">
-<label>🤳 Selfie Holding ID *</label><input type="file">
+<div class="container">
 
-<!-- CLIENT CHOOSES PAYMENT METHOD FIRST - NO DETAILS YET -->
-<h3 style="margin-top:18px;color:#1e40af;">Choose How You Will Pay Activation Fee *</h3>
-<p style="font-size:13px;color:#64748b;margin-bottom:8px;">Choose 1. Payment details will be sent AFTER Admin approves you.</p>
-<div class="pay-grid">
-<div id="chooseMukuru" onclick="choosePayFirst('mukuru')">🟠<br>MUKURU</div>
-<div id="chooseVoucher" class="selected" onclick="choosePayFirst('voucher')">🎟️<br>1VOUCHER / OTT</div>
-<div id="chooseCapitec" onclick="choosePayFirst('capitec')">🏦<br>CAPITEC</div>
-</div>
-<div class="lock-box">
-🔒 <b>Payment details are locked.</b><br><span style="font-size:13px;color:#64748b;">Mukuru number / Capitec account will appear here ONLY after Admin approves your application.</span>
+<!-- STEPS INDICATOR - HAIJABADILIKA -->
+<div class="steps">
+<div class="step active" id="step1">1. Loan</div>
+<div class="step" id="step2">2. Details</div>
+<div class="step" id="step3">3. Payment</div>
 </div>
 
-<button class="btn" onclick="submitDetails()">Submit Details → Wait For Admin Approval</button>
-<button class="btn-gray" onclick="go(1)">← Back to Loan</button>
+<!-- ========== PAGE 1 - LOAN CALCULATOR (KAMA ZAMANI) ========== -->
+<div class="page show" id="page1">
+<div class="card">
+<h2 style="margin:0">Step 1: Loan Calculator</h2>
+<span class="badge">⏱️ Approval in 5-15 mins</span>
+<label>How much do you want to borrow?</label>
+<input type="number" id="amount" placeholder="e.g 10000" value="10000" oninput="calc()">
+<label>Repayment Period</label>
+<select id="months" onchange="calc()">
+<option value="1">1 Month</option>
+<option value="2">2 Months</option>
+<option value="3" selected>3 Months</option>
+<option value="6">6 Months</option>
+</select>
+<div class="result">
+<div>Processing Fee (2.5%)</div>
+<b id="fee">R 250</b>
+<div style="margin-top:8px">Total To Repay</div>
+<b id="total">R 10,250</b>
+<div class="small" id="monthly"></div>
 </div>
-
-<!-- WAITING ADMIN -->
-<div class="card hidden" id="pageWaiting">
-<h2>⏳ Waiting For Admin Approval</h2>
-<div class="wait-box"><h3 id="waitName">Hi Thabo, your application is under review!</h3><p style="margin-top:10px;">App ID: <b id="appId">QCL-7369</b><br>Loan: <b id="waitAmt">R 10,000</b><br>Chosen Payment: <b id="waitPay">1Voucher / OTT</b><br><br>Admin will check your ID, selfie & affordability.<br><b>Payment details will be sent after approval. Do NOT pay yet.</b></p></div>
-<button class="btn-green" onclick="adminApprove()">✅ ADMIN: APPROVE THIS CLIENT (Demo)</button>
-<button class="btn-gray" onclick="go(2)">← Back to Details</button>
-</div>
-
-<!-- 3 PAYMENT - DETAILS NOW UNLOCKED - ONLY CHOSEN METHOD -->
-<div class="card hidden" id="page3">
-<h2>✅ Pre-Approved, <span id="approvedName">Thabo</span> !</h2>
-<p>App ID: <b id="appId2">QCL-7369</b> • Your chosen method: <b id="chosenPayLabel">1Voucher / OTT</b></p>
-<div class="box" style="margin-top:12px;"><div class="row"><span>Loan to:</span><span id="payBankInfo">Capitec - Account</span></div><div class="row"><span>Activation Fee:</span><span id="payAmt">R 250</span></div></div>
-
-<!-- MUKURU - ONLY IF CHOSEN -->
-<div id="boxMukuru" class="pay-box hidden"><h3>🟠 MUKURU - SEND MONEY</h3><p style="font-size:13px;color:#16a34a;font-weight:bold;">✅ Approved! Mukuru details unlocked:</p><p style="font-size:15px;margin-top:10px;">Mukuru Number: <b>082 123 4567</b><br>Name: <b>Quick Cash Loans</b><br><span style="font-size:12px;color:#64748b;">CHANGE TO YOUR MUKURU NUMBER</span></p><p style="font-size:13px;margin-top:10px;">Send: <b id="mukuruFee">R 250</b> • Keep receipt</p><label>MTCN / Reference Code *</label><input placeholder="e.g. 1234567890"></div>
-
-<!-- VOUCHER - ONLY IF CHOSEN -->
-<div id="boxVoucher" class="pay-box"><h3>🎟️ 1Voucher / OTT Voucher</h3><p style="font-size:13px;color:#16a34a;font-weight:bold;">✅ Approved! Buy your voucher now:</p><p style="font-size:13px;margin-top:8px;">Buy 1Voucher / OTT of <b id="voucherFee">R 250</b> at Shoprite, Checkers, Pep, Boxer or Capitec App</p><label>Enter Voucher PIN *</label><input placeholder="e.g. 1234-5678-9012-3456"><label>Voucher Amount</label><input placeholder="e.g. R 250"></div>
-
-<!-- CAPITEC - ONLY IF CHOSEN -->
-<div id="boxCapitec" class="pay-box hidden"><h3>🏦 CAPITEC - EFT / Instant Pay</h3><p style="font-size:13px;color:#16a34a;font-weight:bold;">✅ Approved! Capitec details unlocked via Admin:</p><p style="font-size:15px;margin-top:10px;">Capitec Account: <b>1052 345 678</b><br>Account Name: <b>Quick Cash Loans</b><br>Reference: <b id="capitecRef">QCL-7369</b><br><span style="font-size:12px;color:#64748b;">CHANGE TO YOUR CAPITEC ACCOUNT</span></p><label>Upload Proof of Payment *</label><input type="file"></div>
-
-<button class="btn-green" onclick="submitPayment()">I Have Paid - Submit Voucher / Proof →</button>
-<button class="btn-gray" onclick="go(2)">← Change Payment Method</button>
-</div>
-
-<!-- 4 APPROVED -->
-<div class="card hidden" id="page4">
-<div style="text-align:center;padding:10px;">
-<h2 style="color:#16a34a;">✅ Submitted! Waiting For Final Verification</h2>
-<p style="margin-top:12px;">Admin will verify your <b id="finalMethod">Voucher</b> and release your loan.</p>
-<p><b>App ID: <span id="finalApp">QCL-7369</span></b></p>
-</div>
-<button class="btn" onclick="showSuccessPopup()">🎉 SHOW MY LOAN DEPOSIT</button>
-<button class="btn-gray" onclick="go(1)">Apply For Another Loan</button>
-</div>
-
-<div class="footer"><b>QUICK CASH LOANS (PTY) LTD</b><br>Johannesburg, South Africa | WhatsApp: 082 123 4567 | Email: apply@quickcashloans.co.za<br>NCR Reg: NCRCPXXXXX<br>© 2026 Quick Cash Loans. All Rights Reserved.</div>
-
-<!-- SUCCESS POPUP -->
-<div class="overlay" id="successOverlay">
-<div class="popup">
-<button class="close-btn" onclick="closePopup()">✕</button>
-<div class="tick">🎉</div>
-<h2>CONGRATULATIONS!</h2>
-<p class="sub">Your loan has been deposited successfully</p>
-<div class="big-amt" id="successAmt">R 10,000</div>
-<p class="sub">To: <b id="successBank">Capitec •••• 7890</b><br>Ref: <span id="successRef">QCL-7369</span> • Just Now</p>
-<button class="btn-green" onclick="closePopup()">Done ✓</button>
-<div class="feed"><h4>🔥 Recent Payouts - South Africa</h4><div id="feedList"></div></div>
+<button class="btn btn-green" style="margin-top:15px" onclick="goPage(2)">Continue →</button>
 </div>
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="liveToast">
-<div class="avatar">💰</div>
-<div><b id="toastTitle">Sipho from Soweto received R 8,000</b><p id="toastSub">2 min ago • Capitec • Approved</p></div>
-<div style="margin-left:auto;font-size:20px;cursor:pointer;" onclick="hideToast()">✕</div>
+<!-- ========== PAGE 2 - PERSONAL DETAILS (KAMA ZAMANI) ========== -->
+<div class="page" id="page2">
+<div class="card">
+<h2 style="margin:0">Step 2: Your Details</h2>
+<p class="small">Fill your details correctly. No PIN or password is ever asked.</p>
+<label>Full Name</label>
+<input id="name" placeholder="e.g Thabo Mokoena">
+<label>Phone / WhatsApp</label>
+<input id="phone" placeholder="e.g 0712345678">
+<label>ID Number</label>
+<input id="idnum" placeholder="13-digit ID">
+<label>Bank Name</label>
+<select id="bank"><option>Capitec</option><option>FNB</option><option>Standard Bank</option><option>ABSA</option><option>Nedbank</option><option>TymeBank</option><option>Other</option></select>
+<label>Account Number</label>
+<input id="acc" placeholder="Account Number">
+<button class="btn btn-green" style="margin-top:15px" onclick="goPage(3)">Continue to Payment →</button>
+<button class="btn btn-grey" onclick="goPage(1)">← Back</button>
+</div>
 </div>
 
-<script>
-let currentBank="Capitec", currentPay="voucher", appId="QCL-"+Math.floor(1000+Math.random()*9000);
-document.getElementById('appId').innerText=appId;document.getElementById('appId2').innerText=appId;document.getElementById('finalApp').innerText=appId;document.getElementById('capitecRef').innerText=appId;document.getElementById('successRef').innerText=appId;
-const payouts=[
-{name:"Naledi M.",amt:"R 15,000",time:"2 min ago",loc:"Johannesburg, GP",bank:"Capitec"},
-{name:"Sipho D.",amt:"R 8,000",time:"5 min ago",loc:"Soweto, GP",bank:"FNB"},
-{name:"Ayesha K.",amt:"R 25,000",time:"9 min ago",loc:"Durban, KZN",bank:"Standard Bank"},
-{name:"Pieter v.d.B.",amt:"R 12,500",time:"14 min ago",loc:"Pretoria, GP",bank:"Capitec"},
-{name:"Zanele N.",amt:"R 5,000",time:"18 min ago",loc:"Cape Town, WC",bank:"TymeBank"},
-];
-function renderFeed(){let html=payouts.map(p=>`<div class="feed-item"><div><b>${p.name}</b><span>${p.loc} • ${p.time}</span></div><div class="amt">${p.amt}<span style="color:#64748b;font-weight:400;font-size:11px;display:block;text-align:right;">${p.bank} ✓</span></div></div>`).join('');document.getElementById('feedList').innerHTML=html;}
-renderFeed();
-function getPayLabel(m){return m=='mukuru'?'Mukuru':m=='voucher'?'1Voucher / OTT':'Capitec';}
-function calc(){let amt=parseInt(document.getElementById('amount').value);let per=parseInt(document.getElementById('period').value);document.getElementById('amtText').innerText="R "+amt.toLocaleString();document.getElementById('perText').innerText=per+" months";let fee=Math.ceil(amt/10000)*250;document.getElementById('feeText').innerText="R "+fee.toLocaleString();document.getElementById('receiveText').innerText="R "+amt.toLocaleString();document.getElementById('payAmt').innerText="R "+fee.toLocaleString();document.getElementById('waitAmt').innerText="R "+amt.toLocaleString();document.getElementById('mukuruFee').innerText="R "+fee.toLocaleString();document.getElementById('voucherFee').innerText="R "+fee.toLocaleString();document.getElementById('successAmt').innerText="R "+amt.toLocaleString();document.getElementById('successBank').innerText=currentBank+" •••• 7890";}
-function selectBank(el){document.querySelectorAll('.bank-grid div').forEach(d=>d.classList.remove('selected'));el.classList.add('selected');currentBank=el.innerText;document.getElementById('payBankInfo').innerText=currentBank+" - Account";calc();}
-// CLIENT CHOOSES FIRST - Page 2
-function choosePayFirst(m){currentPay=m;['chooseMukuru','chooseVoucher','chooseCapitec'].forEach(id=>document.getElementById(id).classList.remove('selected'));if(m=='mukuru')document.getElementById('chooseMukuru').classList.add('selected');if(m=='voucher')document.getElementById('chooseVoucher').classList.add('selected');if(m=='capitec')document.getElementById('chooseCapitec').classList.add('selected');document.getElementById('waitPay').innerText=getPayLabel(m);document.getElementById('chosenPayLabel').innerText=getPayLabel(m);}
-function go(page){[1,2,3,4].forEach(n=>{document.getElementById('page'+n)?.classList.add('hidden');document.getElementById('s'+n).classList.remove('active');document.getElementById('b'+n).classList.add('off');});document.getElementById('pageWaiting').classList.add('hidden');document.getElementById('page'+page).classList.remove('hidden');for(let i=1;i<=page;i++){document.getElementById('s'+i).classList.add('active');document.getElementById('b'+i).classList.remove('off');}window.scrollTo(0,0);}
-function submitDetails(){let name=document.getElementById('fullName').value||"Thabo";document.getElementById('waitName').innerText="Hi "+name+", your application is under review!";document.getElementById('approvedName').innerText=name.split(' ')[0];document.getElementById('page1').classList.add('hidden');document.getElementById('page2').classList.add('hidden');document.getElementById('pageWaiting').classList.remove('hidden');window.scrollTo(0,0);}
-function adminApprove(){
-// AFTER APPROVAL - SHOW ONLY THE METHOD CLIENT CHOSE FIRST
-document.getElementById('pageWaiting').classList.add('hidden');document.getElementById('page3').classList.remove('hidden');
-document.getElementById('boxMukuru').classList.add('hidden');document.getElementById('boxVoucher').classList.add('hidden');document.getElementById('boxCapitec').classList.add('hidden');
-if(currentPay=='mukuru')document.getElementById('boxMukuru').classList.remove('hidden');
-if(currentPay=='voucher')document.getElementById('boxVoucher').classList.remove('hidden');
-if(currentPay=='capitec')document.getElementById('boxCapitec').classList.remove('hidden');
-document.getElementById('s3').classList.add('active');document.getElementById('b3').classList.remove('off');window.scrollTo(0,0);}
-function submitPayment(){let method=getPayLabel(currentPay);document.getElementById('finalMethod').innerText=method;document.getElementById('page3').classList.add('hidden');document.getElementById('page4').classList.remove('hidden');document.getElementById('s4').classList.add('active');document.getElementById('b4').classList.remove('off');window.scrollTo(0,0);setTimeout(showSuccessPopup,800);}
-function showSuccessPopup(){calc();document.getElementById('successOverlay').classList.add('show');setTimeout(closePopup,12000);}
-function closePopup(){document.getElementById('successOverlay').classList.remove('show');}
-function hideToast(){document.getElementById('liveToast').classList.remove('show');}
-let toastIdx=0;
-function showToast(){let p=payouts[toastIdx % payouts.length];document.getElementById('toastTitle').innerText=`${p.name} from ${p.loc.split(',')[0]} received ${p.amt}`;document.getElementById('toastSub').innerText=`${p.time} • ${p.bank} • Approved`;document.getElementById('liveToast').classList.add('show');setTimeout(hideToast,5000);toastIdx++;}
-setTimeout(showToast,4000);setInterval(showToast,12000);calc();
-</script>
-</body>
-</html>
+<!-- ========== PAGE 3 - PAYMENT ONLY (PAGE MPYA PEKEE) ========== -->
+<div class="page" id="page3">
+<div class="card">
+<h2 style="margin:0">Step 3: Choose Payment</h2>
+<p class="small">Choose how you will pay the processing fee. You will get payment details AFTER approval.</p>
+
+<div class="summary" id="summaryBox"></div>
+
+<label>Choose Payment Method</label>
+<div class
