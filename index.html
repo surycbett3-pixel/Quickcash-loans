@@ -18,6 +18,8 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;fo
 .btn-green{background:#0a7a42;color:#fff}
 .btn-dark{background:#111;color:#fff;margin-top:10px}
 .btn-grey{background:#eee;color:#111;margin-top:10px}
+.btn-approve{background:#0a7a42;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;flex:1}
+.btn-decline{background:#d32f2f;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;flex:1}
 .result{background:#e8f5ee;border-radius:12px;padding:15px;margin-top:15px;text-align:center}
 .result b{font-size:22px;color:#0a7a42}
 .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -33,24 +35,31 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;fo
 .page{display:none}
 .page.show{display:block}
 .summary{background:#f2f4f7;padding:15px;border-radius:12px;font-size:14px;line-height:1.8}
+.app-box{border:1px solid #eee;border-radius:14px;padding:15px;margin-bottom:12px;background:#fff}
+.flex{display:flex;gap:8px;margin-top:10px}
+.status-approved{color:#0a7a42;font-weight:bold}
+.status-declined{color:#d32f2f;font-weight:bold}
+.status-pending{color:#d48800;font-weight:bold}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#111;color:#fff;font-size:13px}
+.topbar a{color:#ffe9a8;text-decoration:none;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="topbar"><span>QuickCash Loans</span><a href="#" onclick="showAdmin()">🔐 Admin Panel</a></div>
 <div class="header">
 <h1>💰 QuickCash Loans</h1>
 <p>Fast Loans • South Africa • Approval in Minutes</p>
 </div>
 
+<!-- ================= CLIENT WEBSITE ================= -->
+<div id="clientView">
 <div class="container">
-
-<!-- STEPS INDICATOR - HAIJABADILIKA -->
 <div class="steps">
 <div class="step active" id="step1">1. Loan</div>
 <div class="step" id="step2">2. Details</div>
 <div class="step" id="step3">3. Payment</div>
 </div>
 
-<!-- ========== PAGE 1 - LOAN CALCULATOR (KAMA ZAMANI) ========== -->
 <div class="page show" id="page1">
 <div class="card">
 <h2 style="margin:0">Step 1: Loan Calculator</h2>
@@ -75,7 +84,6 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;fo
 </div>
 </div>
 
-<!-- ========== PAGE 2 - PERSONAL DETAILS (KAMA ZAMANI) ========== -->
 <div class="page" id="page2">
 <div class="card">
 <h2 style="margin:0">Step 2: Your Details</h2>
@@ -95,13 +103,178 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;fo
 </div>
 </div>
 
-<!-- ========== PAGE 3 - PAYMENT ONLY (PAGE MPYA PEKEE) ========== -->
 <div class="page" id="page3">
 <div class="card">
 <h2 style="margin:0">Step 3: Choose Payment</h2>
 <p class="small">Choose how you will pay the processing fee. You will get payment details AFTER approval.</p>
-
 <div class="summary" id="summaryBox"></div>
-
 <label>Choose Payment Method</label>
-<div class
+<div class="pay-grid">
+<div class="pay" onclick="selectPay(this,'Capitec Pay')">🏦<br>Capitec Pay</div>
+<div class="pay" onclick="selectPay(this,'Mukuru')">💳<br>Mukuru</div>
+<div class="pay" onclick="selectPay(this,'Shoprite / Checkers')">🛒<br>Shoprite</div>
+<div class="pay" onclick="selectPay(this,'EFT / Bank Transfer')">💸<br>EFT Transfer</div>
+</div>
+<p class="small" id="paySelected" style="color:#0a7a42;font-weight:bold;margin-top:10px">No payment method selected yet</p>
+<button class="btn btn-green" style="margin-top:10px" onclick="submitApp()">SUBMIT APPLICATION →</button>
+<button class="btn btn-grey" onclick="goPage(2)">← Back to Details</button>
+<p class="small" style="text-align:center;margin-top:10px">Your application is sent to Admin on Telegram + Admin Panel for Approval / Decline.</p>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin:0">How it works</h3>
+<p class="small">1. Choose loan amount<br>2. Fill your details<br>3. Choose payment method<br>4. Admin Approves<br>5. Pay fee → Loan released</p>
+</div>
+</div>
+</div>
+
+<!-- ================= ADMIN / BOT PANEL - NDANI YA HTML HIYO HIYO ================= -->
+<div id="adminView" style="display:none">
+<div class="container">
+<div class="card">
+<h2 style="margin:0">🔐 Admin / Bot Panel</h2>
+<p class="small">Hapa ndio Bot yako. Applications zote zinafika hapa + Telegram. Previous one haibadilishwi - kila application inabaki na history yake.</p>
+<label>Admin PIN (default 1234)</label>
+<input type="password" id="adminPin" placeholder="Enter PIN">
+<button class="btn btn-green" onclick="unlockAdmin()">Unlock Panel</button>
+<button class="btn btn-grey" onclick="showClient()">← Back to Website</button>
+</div>
+<div id="adminList" style="display:none">
+<div class="card">
+<h3 style="margin:0">📋 All Applications (<span id="count">0</span>)</h3>
+<p class="small">Gusa Approve au Decline. Ujumbe mpya utatumwa Telegram, wa zamani hauguswi.</p>
+<button class="btn btn-grey" onclick="loadApps()">🔄 Refresh</button>
+</div>
+<div id="apps"></div>
+</div>
+</div>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>✅ Application Sent!</h2>
+<p>Sent to Admin for Approval.</p>
+<div style="background:#f2f4f7;padding:15px;border-radius:12px;text-align:left">
+<b>App ID:</b> <span id="appIdShow"></span><br>
+<b>Payment Chosen:</b> <span id="payShow"></span><br>
+<b>Loan:</b> <span id="loanShow"></span><br>
+<b>Fee:</b> <span id="feeShow"></span><br>
+<b>Status:</b> <span style="color:#d48800;font-weight:bold">⏳ Waiting for Approval</span>
+</div>
+<p><b>Next Step:</b> Wait for Admin to Approve / Decline. You will be contacted on your phone.</p>
+<button class="btn btn-dark" onclick="closePopup()">Done</button>
+</div>
+</div>
+
+<script>
+const BOT_TOKEN = "9266978646:AAEX8uUvIRX9PhC03JimI7JY4snaAoViSOA";
+const CHAT_ID = "9193383869";
+const ADMIN_PIN = "1234";
+let chosenPay = "";
+
+function calc(){
+  let amt = parseFloat(document.getElementById('amount').value)||0;
+  let m = parseInt(document.getElementById('months').value)||3;
+  let fee = amt * 0.025;
+  let total = amt + fee;
+  document.getElementById('fee').innerText = "R " + fee.toLocaleString();
+  document.getElementById('total').innerText = "R " + total.toLocaleString();
+  document.getElementById('monthly').innerText = "Monthly: R " + Math.round(total/m).toLocaleString() + " x " + m + " months";
+}
+calc();
+
+function goPage(n){
+  if(n===2){ if(!document.getElementById('amount').value){ alert("Enter loan amount"); return; } }
+  if(n===3){
+    let name = document.getElementById('name').value.trim();
+    let phone = document.getElementById('phone').value.trim();
+    let idnum = document.getElementById('idnum').value.trim();
+    let acc = document.getElementById('acc').value.trim();
+    if(!name || !phone || !idnum || !acc){ alert("Please fill all details on Page 2 first!"); return; }
+    let amt = document.getElementById('amount').value;
+    let fee = (parseFloat(amt)||0)*0.025;
+    document.getElementById('summaryBox').innerHTML = "<b>Your Summary:</b><br>👤 " + name + "<br>💰 Loan: R " + parseFloat(amt).toLocaleString() + "<br>💸 Fee to pay: R " + fee.toLocaleString() + "<br>🏦 Bank: " + document.getElementById('bank').value;
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('page'+n).classList.add('show');
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function selectPay(el, val){
+  document.querySelectorAll('.pay').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  chosenPay = val;
+  document.getElementById('paySelected').innerText = "✅ Selected: " + val;
+}
+
+function getApps(){ try{ return JSON.parse(localStorage.getItem('qcl_apps')||'[]'); }catch(e){ return []; } }
+function saveApps(a){ localStorage.setItem('qcl_apps', JSON.stringify(a)); }
+
+async function sendTelegram(text, appId){
+  let keyboard = { inline_keyboard: [[ { text: "✅ Approve Loan", callback_data: "approve_" + appId }, { text: "❌ Decline Loan", callback_data: "decline_" + appId } ]] };
+  try{
+    await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: text, reply_markup: keyboard })
+    });
+  }catch(e){}
+}
+
+async function submitApp(){
+  let name = document.getElementById('name').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let idnum = document.getElementById('idnum').value.trim();
+  let bank = document.getElementById('bank').value;
+  let acc = document.getElementById('acc').value.trim();
+  let amt = document.getElementById('amount').value;
+  let months = document.getElementById('months').value;
+  let fee = (parseFloat(amt)||0)*0.025;
+  if(!chosenPay){ alert("Please choose Payment Method on this page first!"); return; }
+  let appId = "QCL-" + Math.floor(1000 + Math.random()*9000);
+  document.getElementById('appIdShow').innerText = appId;
+  document.getElementById('payShow').innerText = chosenPay;
+  document.getElementById('loanShow').innerText = "R " + parseFloat(amt).toLocaleString();
+  document.getElementById('feeShow').innerText = "R " + fee.toLocaleString();
+
+  let app = { appId, name, phone, idnum, bank, acc, amt, months, fee, pay: chosenPay, status: "PENDING", time: new Date().toLocaleString() };
+  let apps = getApps();
+  apps.unshift(app);
+  saveApps(apps);
+
+  let text = "🚨 NEW LOAN APPLICATION\n\n" +
+  "🆔 App ID: " + appId + "\n" +
+  "👤 Name: " + name + "\n" +
+  "📱 Phone: " + phone + "\n" +
+  "🪪 ID: " + idnum + "\n" +
+  "🏦 Bank: " + bank + " - " + acc + "\n" +
+  "💰 Loan: R " + amt + "\n" +
+  "💸 Fee (2.5%): R " + fee + "\n" +
+  "📅 Period: " + months + " months\n" +
+  "💳 Payment Chosen: " + chosenPay + "\n\n" +
+  "👇 Approve or Decline below:";
+
+  await sendTelegram(text, appId);
+  document.getElementById('popup').style.display='flex';
+}
+function closePopup(){ document.getElementById('popup').style.display='none'; }
+
+// ===== ADMIN / BOT LOGIC - NDANI YA HTML MOJA =====
+function showAdmin(){
+  document.getElementById('clientView').style.display='none';
+  document.getElementById('adminView').style.display='block';
+  window.scrollTo(0,0);
+}
+function showClient(){
+  document.getElementById('adminView').style.display='none';
+  document.getElementById('clientView').style.display='block';
+}
+function unlockAdmin(){
+  if(document.getElementById('adminPin').value !== ADMIN_PIN){ alert("Wrong PIN! Default is 1234"); return; }
+  document.getElementById('adminList').style.display='block';
+  loadApps();
+}
+function loadApps(){
